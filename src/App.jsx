@@ -6,12 +6,21 @@ import AddExpenseButton from './components/AddExpenseButton'
 import InputForm from './components/InputForm'
 
 const App = () => {
-  const [totalSpent, _setTotalSpent] = useState(5);
+  const [totalSpent, setTotalSpent] = useState(0);
   const [isForm, setIsForm] = useState(false);
 
   const openForm = () => {
 
     setIsForm(!isForm);
+
+  }
+
+  const getResponse = (data) => {
+    alert('Data Retrieved Succesfully');
+    console.log(data);
+
+    //update amount
+    setTotalSpent(prevTotal => prevTotal + parseInt(data.amount));
 
   }
 
@@ -31,8 +40,10 @@ const App = () => {
           />
           {isForm && 
           <InputForm
-          toggleForm={openForm}/>}
-
+          toggleForm={openForm}
+          handleSubmitOut={getResponse}
+          />
+          }
         </div>
 
       </main>
