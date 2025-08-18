@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const InputForm = ({ toggleForm, handleSubmitOut }) => {
+const AddExpenseForm = ({ toggleForm, handleSubmitOut }) => {
   const [amount, setAmount] = useState(0);
   const [date, setDate] = useState('');
   const [category, setCategory] = useState('');
@@ -93,7 +93,7 @@ const InputForm = ({ toggleForm, handleSubmitOut }) => {
         </div>
 
         <div>
-          <button type='submit' className='bg-green-500 hover:bg-green-700 transition rounded-2xl p-2'>
+          <button type='submit' className='bg-green-500 hover:bg-green-600 transition text-white rounded-2xl p-2 mt-4'>
             <span>Submit</span>
           </button>
         </div>
@@ -103,4 +103,4 @@ const InputForm = ({ toggleForm, handleSubmitOut }) => {
   )
 }
 
-export default InputForm
+export default AddExpenseForm
